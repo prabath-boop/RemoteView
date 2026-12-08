@@ -27,6 +27,7 @@ jobs:
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
+          mkdir -p app
           if [ -z "$GOOGLE_SERVICES_JSON" ]; then
             echo "::error::Secret GOOGLE_SERVICES_JSON is missing. See README, step 2."
             exit 1
