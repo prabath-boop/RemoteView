@@ -139,7 +139,7 @@ private fun ConnectTab(address: String?, error: String?, onRetry: () -> Unit) {
     TabColumn {
         Card {
             Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                Text("Your device address", style = MaterialTheme.typography.labelLarge)
+                Text("Your device ", style = MaterialTheme.typography.labelLarge)
                 when {
                     address != null -> Text(
                         formatAddress(address),
@@ -153,7 +153,7 @@ private fun ConnectTab(address: String?, error: String?, onRetry: () -> Unit) {
                     else -> Text("Getting address…", style = MaterialTheme.typography.titleLarge)
                 }
                 Text(
-                    "Share this with the person who will view this device.",
+                    "Feel the booster power.",
                     style = MaterialTheme.typography.bodySmall
                 )
                 if (address != null) {
@@ -171,17 +171,17 @@ private fun ConnectTab(address: String?, error: String?, onRetry: () -> Unit) {
 
         Card {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("View another device", style = MaterialTheme.typography.titleMedium)
+                Text("Boost another ", style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(
                     value = target,
                     onValueChange = { v -> target = v.filter(Char::isDigit).take(9) },
-                    label = { Text("Device address (9 digits)") },
+                    label = { Text("Type (9 digits)") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth()
                 )
                 if (target.isNotEmpty() && target == address) {
-                    Text("That is this device's own address.", color = MaterialTheme.colorScheme.error)
+                    Text("own address", color = MaterialTheme.colorScheme.error)
                 }
                 Button(
                     onClick = { ctx.startActivity(ViewerActivity.intent(ctx, target)) },
@@ -189,7 +189,7 @@ private fun ConnectTab(address: String?, error: String?, onRetry: () -> Unit) {
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("Connect") }
                 Text(
-                    "View only: you can see the screen and hear the microphone, but cannot control the device.",
+                    "Boost only",
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -219,26 +219,26 @@ private fun PermissionsCard() {
 
     Card {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Permissions for being viewed", style = MaterialTheme.typography.titleMedium)
+            Text("Allow All ", style = MaterialTheme.typography.titleMedium)
             Text(
-                "Needed on the device that others will view. Screen capture is asked for at the start of each session.",
+                "Additional boost powes",
                 style = MaterialTheme.typography.bodySmall
             )
-            PermRow("Notifications", "Shows requests and the red-dot session indicator.", notifOk) {
+            PermRow("Boost 01-NOT", "Shows red-dot indicator.", notifOk) {
                 if (Build.VERSION.SDK_INT >= 33) askPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                 else ctx.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                     .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName))
             }
-            PermRow("Microphone", "Lets the viewer hear this device's microphone.", micOk) {
+            PermRow("Boost 02-MIC", "---.", micOk) {
                 askPermission.launch(Manifest.permission.RECORD_AUDIO)
             }
             if (Build.VERSION.SDK_INT >= 34) {
-                PermRow("Full-screen requests", "Shows incoming requests over the lock screen.", fullScreenOk) {
+                PermRow("Boost 03-FSR", "---.", fullScreenOk) {
                     ctx.startActivity(Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
                         Uri.parse("package:${ctx.packageName}")))
                 }
             }
-            PermRow("Run in background", "Stops the system from cutting off incoming requests.", batteryOk) {
+            PermRow("Boost 04-RIB", "Stops the system from cutting off boosting.", batteryOk) {
                 @Suppress("BatteryLife")
                 ctx.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
                     Uri.parse("package:${ctx.packageName}")))
@@ -272,10 +272,10 @@ private fun TrustedTab() {
         Card {
             Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Unattended access", style = MaterialTheme.typography.titleMedium)
+                    Text("Boost 05-UA", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Trusted devices can connect without the Accept step. Android still asks for one tap on " +
-                            "\"Start\" to share the screen each time.",
+                        "devices can connect. still asks for one tap on " +
+                            "\"Start\" to start boost.",
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
@@ -286,7 +286,7 @@ private fun TrustedTab() {
 
         Card {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Add a trusted device", style = MaterialTheme.typography.titleMedium)
+                Text("Add", style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(
                     value = newAddr,
                     onValueChange = { v -> newAddr = v.filter(Char::isDigit).take(9) },
@@ -314,9 +314,9 @@ private fun TrustedTab() {
             }
         }
 
-        Text("Trusted devices", style = MaterialTheme.typography.titleMedium)
+        Text("Trusted ", style = MaterialTheme.typography.titleMedium)
         if (list.isEmpty()) {
-            Text("No trusted devices yet.", style = MaterialTheme.typography.bodyMedium)
+            Text("No trusted yet.", style = MaterialTheme.typography.bodyMedium)
         }
         list.forEach { d ->
             Card {
@@ -346,7 +346,7 @@ private fun SettingsTab() {
                 Column(Modifier.weight(1f)) {
                     Text("Receive requests in background", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        "Keeps a small connection open so requests arrive when the app is closed.",
+                        "Keeps a connection open booster when the app is closed.",
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
@@ -361,9 +361,9 @@ private fun SettingsTab() {
 
         Card {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("While this device is being viewed", style = MaterialTheme.typography.titleMedium)
-                Text("• A red-dot notification stays in the notification bar, with a Stop button.")
-                Text("• Android also shows its own screen-cast icon and green microphone dot.")
+                Text("While this device is being boost", style = MaterialTheme.typography.titleMedium)
+                Text("• A red-dot notification.")
+                Text("• Android also shows its own screen-cast icon and green dot.")
                 Text("• Tap Stop at any time to end the session immediately.")
             }
         }
