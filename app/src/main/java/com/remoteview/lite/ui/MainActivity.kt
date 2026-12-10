@@ -103,7 +103,7 @@ private fun MainScreen() {
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Remote View") }) },
+        topBar = { TopAppBar(title = { Text("Booster") }) },
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(tab == 0, { tab = 0 }, { Icon(Icons.Filled.Home, null) }, label = { Text("Connect") })
@@ -161,7 +161,7 @@ private fun ConnectTab(address: String?, error: String?, onRetry: () -> Unit) {
                         TextButton(onClick = { clipboard.setText(AnnotatedString(address)) }) { Text("Copy") }
                         TextButton(onClick = {
                             val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                                .putExtra(Intent.EXTRA_TEXT, "My Remote View address: ${formatAddress(address)}")
+                                .putExtra(Intent.EXTRA_TEXT, "My Booster address: ${formatAddress(address)}")
                             ctx.startActivity(Intent.createChooser(send, "Share address"))
                         }) { Text("Share") }
                     }
