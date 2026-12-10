@@ -69,6 +69,6 @@ jobs:
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest RemoteView.apk \
             --target "${{ github.sha }}" \
-            --title "Remote View (build ${{ github.run_number }})" \
+            --title "Booster (build ${{ github.run_number }})" \
             --notes "Latest APK built from ${{ github.sha }}. Download RemoteView.apk below and install it on both phones." \
             --latest
